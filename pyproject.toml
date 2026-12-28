@@ -1,0 +1,61 @@
+[project]
+name = "trustnotch-mcp"
+version = "0.1.2"
+description = "MCP server for TrustNotch — tamper-evident audit logs for AI agents."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+authors = [{ name = "Sandro Chekalov", email = "sandro@trustnotch.com" }]
+keywords = ["mcp", "model-context-protocol", "audit", "logging", "ai-agents", "tamper-evident"]
+dependencies = [
+    "httpx>=0.28.1",
+    "mcp>=1.27.1,<2",
+    "trustnotch>=0.1.0",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Topic :: Security :: Cryptography",
+    "Topic :: System :: Logging",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: OS Independent",
+    "Typing :: Typed",
+]
+license-files = ["LICENSE"]
+
+[project.scripts]
+trustnotch-mcp = "trustnotch_mcp.server:main"
+
+[project.urls]
+Homepage = "https://trustnotch.com/trustnotch-mcp"
+Documentation = "https://trustnotch.com/docs/"
+Repository = "https://github.com/trustnotch/trustnotch-mcp"
+
+[build-system]
+requires = ["uv_build>=0.11.9,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "A", "C4", "SIM", "RUF"]
+ignore = ["E501"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.ruff.lint.isort]
+known-first-party = ["trustnotch", "trustnotch_mcp"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+
+[[tool.mypy.overrides]]
+module = "opentimestamps.*"
+ignore_missing_imports = true

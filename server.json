@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.trustnotch/trustnotch-mcp",
+  "title": "TrustNotch",
+  "description": "Tamper-evident audit logs for AI agents: submit, fetch, and verify cryptographic proof bundles.",
+  "version": "0.1.2",
+  "websiteUrl": "https://trustnotch.com/trustnotch-mcp",
+  "repository": { "url": "https://github.com/trustnotch/trustnotch-mcp", "source": "github" },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "trustnotch-mcp",
+      "version": "0.1.2",
+      "runtimeHint": "uvx",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        { "name": "TRUSTNOTCH_API_KEY", "description": "TrustNotch API key (tn_live_... or tn_test_...).", "isRequired": true, "isSecret": true },
+        { "name": "TRUSTNOTCH_API_URL", "description": "Base URL of the TrustNotch API.", "default": "https://api.trustnotch.com" },
+        { "name": "TRUSTNOTCH_PUBKEYS_PATH", "description": "Path to a local public-key file to pin for independent offline verification.", "format": "filepath" }
+      ]
+    }
+  ]
+}
