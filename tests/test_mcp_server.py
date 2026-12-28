@@ -3,8 +3,8 @@
 Mock the httpx transport so no network is touched, and assert each method hits the
 right endpoint, returns the API JSON on success, and turns expected HTTP conditions
 (auth, not found, not-yet-batched, rate limit, over-limit, network failure) into
-structured ``{"error", "status"}`` results. These import only the client (httpx), not
-the `mcp` SDK, so they run in CI without the optional extra.
+structured ``{"error", "status"}`` results. The tool-definition test at the end also builds the
+FastMCP server, so it needs the `mcp` SDK.
 """
 
 from __future__ import annotations
@@ -17,6 +17,7 @@ import httpx
 
 from trustnotch_mcp.server import (
     TrustNotchClient,
+    build_server,
     verify_bundle,
     verify_log_proof,
 )
@@ -374,3 +375,23 @@ async def test_verify_log_passes_through_fetch_error() -> None:
         await client.aclose()
     assert result["status"] == 409
     assert "error" in result
+
+
+# --- tool definitions (what an MCP client sees) ---
+
+
+async def test_only_submit_log_is_not_marked_read_only() -> None:
+    client = _make_client(lambda request: _json(500, {}))
+    try:
+        tools = await build_server(client).list_tools()
+    finally:
+        await client.aclose()
+
+    read_only = {t.name: bool(t.annotations and t.annotations.readOnlyHint) for t in tools}
+    assert read_only == {
+        "submit_log": False,
+        "get_log": True,
+        "get_proof": True,
+        "verify_proof": True,
+        "verify_log": True,
+    }

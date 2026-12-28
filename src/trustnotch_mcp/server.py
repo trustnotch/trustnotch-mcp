@@ -205,6 +205,7 @@ def build_server(client: TrustNotchClient, *, pubkeys_path: str | None = None) -
     the module stays importable without the optional SDK.
     """
     from mcp.server.fastmcp import FastMCP
+    from mcp.types import ToolAnnotations
 
     server = FastMCP("trustnotch")
 
@@ -223,7 +224,15 @@ def build_server(client: TrustNotchClient, *, pubkeys_path: str | None = None) -
         return await client.submit_log(payload=payload, content_hash=content_hash)
 
     async def get_log(log_id: str) -> dict[str, Any]:
-        """Fetch a previously submitted log entry by its id (a UUID string)."""
+        """Fetch one previously submitted log entry by its id (a UUID string).
+
+        Read-only: nothing is changed in TrustNotch. Returns id, payload, content_hash,
+        created_at, erased_at, api_key_id, receipt_signature and receipt_key_id. A null
+        payload means the entry is hash-only, or was erased if erased_at is set. An
+        unknown id, or one owned by another account, returns an 'error' message with
+        status 404. This does not verify the entry: use verify_log for that, or
+        get_proof for the proof bundle.
+        """
         return await client.get_log(log_id)
 
     async def get_proof(log_id: str) -> dict[str, Any]:
@@ -257,11 +266,13 @@ def build_server(client: TrustNotchClient, *, pubkeys_path: str | None = None) -
         """
         return await verify_log_proof(client, log_id, pubkeys_path)
 
+    # submit_log is the only tool that writes; the other four only issue GET requests.
+    read_only = ToolAnnotations(readOnlyHint=True)
     server.add_tool(submit_log)
-    server.add_tool(get_log)
-    server.add_tool(get_proof)
-    server.add_tool(verify_proof)
-    server.add_tool(verify_log)
+    server.add_tool(get_log, annotations=read_only)
+    server.add_tool(get_proof, annotations=read_only)
+    server.add_tool(verify_proof, annotations=read_only)
+    server.add_tool(verify_log, annotations=read_only)
     return server
 
 

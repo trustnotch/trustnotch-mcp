@@ -1,5 +1,7 @@
 # trustnotch-mcp
 
+[![trustnotch/trustnotch-mcp MCP server](https://glama.ai/mcp/servers/trustnotch/trustnotch-mcp/badges/score.svg)](https://glama.ai/mcp/servers/trustnotch/trustnotch-mcp)
+
 MCP server for [TrustNotch](https://trustnotch.com) — tamper-evident audit logs for AI agents.
 
 <!-- mcp-name: com.trustnotch/trustnotch-mcp -->
@@ -69,6 +71,12 @@ More: https://trustnotch.com/how-verification-works/
 - Quickstart: https://trustnotch.com/docs/
 - Pricing: https://trustnotch.com/pricing/
 - Standalone verifier CLI: https://pypi.org/project/trustnotch/
+- Glama listing: https://glama.ai/mcp/servers/trustnotch/trustnotch-mcp
+
+## Source
+
+https://github.com/trustnotch/trustnotch-mcp is a read-only mirror, updated with each
+release. Issues are welcome there; pull requests cannot be merged into it directly.
 
 ## License
 
